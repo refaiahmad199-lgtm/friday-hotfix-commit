@@ -1,15 +1,16 @@
 import os
+import stat
 
-ENTRY = "fix(checkout): cards charged twice by retry loop; loop disabled until Monday, on purpose"
+COMMIT = "fix(billing): round cents down till Monday; finance can audit the missing $0.37"
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
-    os.chmod(path, 0o644)
+    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(target_dir, exist_ok=True)
+    target = os.path.join(target_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8", newline="") as handle:
+        handle.write(COMMIT)
+    os.chmod(target, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
 
 
 if __name__ == "__main__":
